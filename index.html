@@ -519,6 +519,20 @@
       </form>
     </div>
   </div>
+  <!-- ... your existing footer, existing modal, and existing <script> ... -->
+
+  <!-- https://script.google.com/macros/s/AKfycbzWoyRF5MT2WxqumczvEbTU6IyLfXLdAzwBJvmEdY5vicOfIwoYKF7vcxjZqLAPBPYh/exec -->
+  <div id="jobModal" style="display:none; ...">
+    ...
+  </div>
+
+  <script>
+    function openJobModal(roleName) { ... }
+    ...
+  </script>
+
+</body>
+</html>
 
   <!-- INTERACTIVE SCRIPTS -->
   <script>
@@ -546,7 +560,7 @@
           <h3 style="font-size:18px; color:var(--navy); margin:4px 0;">${title}</h3>
           <p style="font-size:13px; color:var(--text-muted);"><strong>${company}</strong> • ${skills}</p>
         </div>
-        <button class="btn btn-navy btn-sm" onclick="openModal('learner')">Apply Now →</button>
+        <button class="btn btn-navy btn-sm" onclick="openJobModal('${title}')">Apply Now →</button>
       `;
       document.getElementById('jobList').prepend(card);
       e.target.reset();
