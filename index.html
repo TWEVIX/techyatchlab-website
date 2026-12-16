@@ -274,7 +274,7 @@
               <li><strong>Credential:</strong> Certificate of Applied Competence + <strong>SHA-256 Portfolio ID</strong>.</li>
             </ul>
           </div>
-          <a href="https://airtable.com/appXL6RD4QoKeG9fB/pagLkFzVgpzY0K0ZP/form" target="_blank" rel="noopener" class="btn btn-navy" style="width:100%;">Enroll in 12-Week Applied Training →</a>
+<button type="button" onclick="openModal('learner')" class="btn btn-navy" style="width:100%; justify-content:center;">Enroll in 12-Week Applied Training →</button>
 
         </div>
 
@@ -290,7 +290,7 @@
               <li><strong>Direct Employer Pipeline:</strong> Priority listing in the <strong>Twevix Pulse™ Talent Directory</strong> upon completion.</li>
             </ul>
           </div>
-          <a href="https://airtable.com/appXL6RD4QoKeG9fB/pagLkFzVgpzY0K0ZP/form" target="_blank" rel="noopener" class="btn btn-amber" style="width:100%;">Apply for 3-Month Internship / Attachment →</a>
+<button type="button" onclick="openModal('internship')" class="btn btn-amber" style="width:100%; justify-content:center;">Apply for 3-Month Internship / Attachment →</button>
 
         </div>
       </div>
@@ -653,12 +653,20 @@
    function openModal(mode) {
     document.getElementById('modalTitle').textContent = mode === 'recruiter'
       ? 'Recruiter / Employer Hiring & Partnership'
-      : 'Apply for Training / 3-Month Internship';
+      : mode === 'internship'
+      ? 'Apply for 3-Month Internship / Attachment'
+      : 'Enroll in 12-Week Applied Training';
+
     if (mode === 'recruiter') {
       document.getElementById('modalSelect').value = 'Recruiter / Employer Job Posting & Talent Inquiry';
+    } else if (mode === 'internship') {
+      document.getElementById('modalSelect').value = '3-Month Minimum Industrial Attachment / Internship';
+    } else {
+      document.getElementById('modalSelect').value = '12-Week Applied Data Science Training (Student / Career Changer / Pro)';
     }
     document.getElementById('actionModal').style.display = 'flex';
   }
+
 
   function closeModal() {
     document.getElementById('actionModal').style.display = 'none';
