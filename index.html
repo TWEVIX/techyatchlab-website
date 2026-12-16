@@ -612,8 +612,7 @@
 </script>
 
 
-</body>
-</html>
+
 
   <!-- INTERACTIVE SCRIPTS -->
   <script>
@@ -651,7 +650,56 @@
         document.getElementById('verifyResult').style.display = 'block';
       }
     }
-    function openModal(mode) {
-      document.getElementById('modalTitle').textContent = mode === 'recruiter'
-        ? 'Recruiter / Employer Hiring & Partnership'
+   function openModal(mode) {
+    document.getElementById('modalTitle').textContent = mode === 'recruiter'
+      ? 'Recruiter / Employer Hiring & Partnership'
+      : 'Apply for Training / 3-Month Internship';
+    if (mode === 'recruiter') {
+      document.getElementById('modalSelect').value = 'Recruiter / Employer Job Posting & Talent Inquiry';
+    }
+    document.getElementById('actionModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('actionModal').style.display = 'none';
+  }
+
+  document.getElementById('actionModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function submitModal(event) {
+    event.preventDefault();
+    const form = event.target;
+    const btn = document.getElementById('trainingSubmitBtn');
+    const msg = document.getElementById('trainingFormMsg');
+    const trainingScriptURL = 'https://script.google.com/macros/s/AKfycbyM4IKiF8dyLVH9vz4eY4yBWwnMksB-W-SoaZKXkrLiUemU4EWxZgN-GyjiQPRupiemtQ/exec';
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting Application...';
+
+    fetch(trainingScriptURL, { method: 'POST', body: new FormData(form) })
+      .then(() => {
+        btn.textContent = '✔ Application Received!';
+        msg.style.color = '#059669';
+        msg.textContent = '✓ Confirmed! Check your email for onboarding details.';
+        form.reset();
+        setTimeout(() => {
+          closeModal();
+          btn.disabled = false;
+          btn.textContent = 'Submit Application →';
+          msg.textContent = '';
+        }, 2200);
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application →';
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Submission failed. Please try again or WhatsApp +250 725 065 204.';
+      });
+  }
+</script>
+</body>
+</html>
+
 
