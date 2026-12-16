@@ -695,7 +695,7 @@
     btn.disabled = true;
     btn.textContent = 'Submitting Application...';
 
-    fetch(trainingScriptURL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form))
+    fetch(trainingScriptURL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
       .then(() => {
         btn.textContent = '✔ Application Received!';
         msg.style.color = '#059669';
