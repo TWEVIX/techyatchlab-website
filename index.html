@@ -583,7 +583,7 @@
     e.preventDefault();
     const btn = document.getElementById('jobSubmitBtn');
     const msg = document.getElementById('jobFormMsg');
-    const jobScriptURL = 'https://script.google.com/macros/s/AKfycbyM4IKiF8dyLVH9vz4eY4yBWwnMksB-W-SoaZKXkrLiUemU4EWxZgN-GyjiQPRupiemtQ/exec';
+    const jobScriptURL = 'https://google.com';
 
     btn.disabled = true;
     btn.textContent = 'Submitting Application...';
@@ -606,6 +606,14 @@
           msg.textContent = '✔ Logged & audited by TechYatch Lab™ & Twevix Pulse™';
         }, 2200);
       })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Submit Job Application →';
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Submission failed. Please try again or email info@techyatchlab.com.';
+      });
+  });
+
       .catch(() => {
         btn.disabled = false;
         btn.textContent = 'Submit Job Application →';
