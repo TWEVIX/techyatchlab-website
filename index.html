@@ -332,7 +332,7 @@
     btn.disabled = true;
     btn.textContent = 'Sending Toolkit...';
 
-    fetch(scriptURL, { method: 'POST', body: new FormData(this) })
+    fetch(scriptURL, { method: 'POST', body: new URLSearchParams(new FormData(this))
       .then(() => {
         btn.textContent = '✔ Sent to Your Inbox!';
         msg.style.color = '#34D399';
@@ -588,7 +588,11 @@
     btn.disabled = true;
     btn.textContent = 'Submitting Application...';
 
-    fetch(jobScriptURL, { method: 'POST', body: new URLSearchParams(new FormData(form))
+    fetch(jobScriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(this))
+    })
       .then(() => {
         btn.textContent = '✔ Application Submitted!';
         msg.style.color = '#059669';
@@ -620,10 +624,7 @@
       document.getElementById('simVal').textContent = val + '%';
       document.getElementById('simProfit').textContent = '+' + (val * 800000).toLocaleString() + ' RWF';
     }
-    function handleToolkitSubmit(e) {
-      e.preventDefault();
-      document.getElementById('toolkitMsg').style.display = 'block';
-    }
+  
     function addJobPost(e) {
       e.preventDefault();
       const title = document.getElementById('jobTitle').value;
