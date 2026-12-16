@@ -504,19 +504,21 @@
         <h3 id="modalTitle" style="font-size:18px; color:var(--navy);">Apply for Training / 3-Month Internship</h3>
         <button onclick="closeModal()" style="background:none; border:none; font-size:18px; cursor:pointer;">✕</button>
       </div>
-      <form onsubmit="submitModal(event)">
-        <input type="text" class="input" required placeholder="Full Name / Organization Name" />
-        <input type="email" class="input" required placeholder="Email Address" />
-        <input type="tel" class="input" required placeholder="WhatsApp / Phone Number (+250...)" />
-        <select id="modalSelect" class="input">
-          <option>12-Week Applied Data Science Training (Student / Career Changer / Pro)</option>
-          <option>3-Month Minimum Industrial Attachment / Internship</option>
-          <option>University / Academic Faculty Partnership</option>
-          <option>Recruiter / Employer Job Posting & Talent Inquiry</option>
-        </select>
-        <textarea rows="3" class="input" placeholder="Tell us your background (University/Course, Career Goal, or Role Details)..."></textarea>
-        <button type="submit" class="btn btn-amber" style="width:100%;">Submit Application →</button>
-      </form>
+    <form id="trainingModalForm" onsubmit="submitModal(event)">
+      <input type="text" name="name" class="input" required placeholder="Full Name / Organization Name" />
+      <input type="email" name="email" class="input" required placeholder="Email Address" />
+      <input type="tel" name="phone" class="input" required placeholder="WhatsApp / Phone Number (+250...)" />
+      <select id="modalSelect" name="track" class="input">
+        <option value="12-Week Applied Data Science Training (Student / Career Changer / Pro)">12-Week Applied Data Science Training (Student / Career Changer / Pro)</option>
+        <option value="3-Month Minimum Industrial Attachment / Internship">3-Month Minimum Industrial Attachment / Internship</option>
+        <option value="University / Academic Faculty Partnership">University / Academic Faculty Partnership</option>
+        <option value="Recruiter / Employer Job Posting & Talent Inquiry">Recruiter / Employer Job Posting &amp; Talent Inquiry</option>
+      </select>
+      <textarea name="background" rows="3" class="input" required placeholder="Tell us your background (University/Course, Career Goal, or Role Details)"></textarea>
+      <button type="submit" id="trainingSubmitBtn" class="btn btn-amber" style="width:100%;">Submit Application →</button>
+      <p id="trainingFormMsg" style="font-size:12px; color:#64748B; text-align:center; margin-top:6px;"></p>
+    </form>
+
     </div>
   </div>
 <!-- UNIFIED JOB APPLICATION MODAL -->
