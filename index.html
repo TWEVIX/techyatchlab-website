@@ -588,7 +588,7 @@
     btn.disabled = true;
     btn.textContent = 'Submitting Application...';
 
-    fetch(jobScriptURL, { method: 'POST', body: new FormData(this) })
+    fetch(jobScriptURL, { method: 'POST', body: new URLSearchParams(new FormData(form))
       .then(() => {
         btn.textContent = '✔ Application Submitted!';
         msg.style.color = '#059669';
@@ -686,7 +686,7 @@
     btn.disabled = true;
     btn.textContent = 'Submitting Application...';
 
-    fetch(trainingScriptURL, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+    fetch(trainingScriptURL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form))
       .then(() => {
         btn.textContent = '✔ Application Received!';
         msg.style.color = '#059669';
