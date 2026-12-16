@@ -142,12 +142,21 @@
     .modal-card { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; }
     .modal-card .input { margin-bottom: 12px; }
 
+       .mascot-img { width: 84px; height: 84px; object-fit: contain; border-radius: 14px; flex-shrink: 0; }
+
     @media (max-width: 900px) {
+      html, body { overflow-x: hidden; }
       .hero-grid, .grid-2, .grid-3, .toolkit-banner, .jobs-layout { grid-template-columns: 1fr; }
+      .toolkit-info { flex-direction: column; text-align: center; }
+      .mascot-img { margin: 0 auto; }
       .nav-links { display: none; }
       .hero h1 { font-size: 32px; }
+      .btn { width: 100%; justify-content: center; text-align: center; }
+      .modal-card { width: 92%; max-height: 88vh; overflow-y: auto; padding: 18px; }
+      .modal-card .input { font-size: 16px; }
     }
   </style>
+
  <!-- MailerLite Universal -->
 <script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
