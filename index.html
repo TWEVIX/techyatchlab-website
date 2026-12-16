@@ -519,17 +519,96 @@
       </form>
     </div>
   </div>
-  <!-- ... your existing footer, existing modal, and existing <script> ... -->
+<!-- UNIFIED JOB APPLICATION MODAL -->
+<div id="jobModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div class="modal-card" style="background:#fff; color:#0F172A; border-radius:16px; max-width:520px; width:100%; padding:24px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span class="card-tag card-tag-amber" style="margin:0;">TWEVIX PULSE TALENT™</span>
+      <button type="button" onclick="closeJobModal()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#64748B;">✕</button>
+    </div>
 
-  <!-- https://script.google.com/macros/s/AKfycbzWoyRF5MT2WxqumczvEbTU6IyLfXLdAzwBJvmEdY5vicOfIwoYKF7vcxjZqLAPBPYh/exec -->
-  <div id="jobModal" style="display:none; ...">
-    ...
+    <h3 style="font-size:20px; margin-bottom:6px;">Apply for Tech / Data Role</h3>
+    <p style="font-size:13px; color:#475569; margin-bottom:16px;">
+      Submit your application directly to our hiring &amp; micro-squad dispatch team. Candidates with a verified <strong>TVX- SHA-256 ID</strong> receive priority review.
+    </p>
+
+    <form id="unifiedJobForm" style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Position Applying For *</label>
+        <select id="jobRoleSelect" name="role" required class="input" style="width:100%; font-size:16px;">
+          <option value="Junior Data & Kinyarwanda NLP Annotator (Managed Micro-Squad)">Junior Data &amp; Kinyarwanda NLP Annotator (Managed Micro-Squad)</option>
+          <option value="Healthcare Operations & BI Data Analyst">Healthcare Operations &amp; BI Data Analyst</option>
+          <option value="SME Margin & Inventory Diagnostic Associate">SME Margin &amp; Inventory Diagnostic Associate</option>
+          <option value="General Talent Pool / Open Data & AI Role">General Talent Pool / Open Data &amp; AI Role</option>
+        </select>
+      </div>
+
+      <input type="text" name="fullName" placeholder="Full Name *" required class="input" style="font-size:16px;" />
+      <input type="email" name="email" placeholder="Email Address *" required class="input" style="font-size:16px;" />
+      <input type="tel" name="phone" placeholder="Phone / WhatsApp (e.g., +250 78...)" required class="input" style="font-size:16px;" />
+      <input type="text" name="location" placeholder="City / Country (e.g., Kigali, Musanze, Remote) *" required class="input" style="font-size:16px;" />
+      <input type="text" name="tvxId" placeholder="TVX- SHA-256 Credential ID (Optional — Priority Review)" class="input" style="font-size:16px;" />
+      <input type="url" name="portfolio" placeholder="Link to CV, LinkedIn, or GitHub Portfolio (Google Drive / URL) *" required class="input" style="font-size:16px;" />
+      <textarea name="note" rows="3" placeholder="Brief summary of your Python, SQL, Power BI, or NLP experience *" required class="input" style="font-size:16px; resize:vertical;"></textarea>
+
+      <button type="submit" id="jobSubmitBtn" class="btn btn-amber" style="width:100%; justify-content:center; margin-top:4px;">
+        Submit Job Application →
+      </button>
+      <p id="jobFormMsg" style="font-size:12px; color:#64748B; text-align:center; margin:0;">
+        ✔ Logged &amp; audited by TechYatch Lab™ &amp; Twevix Pulse™
+      </p>
+    </form>
   </div>
+</div>
 
-  <script>
-    function openJobModal(roleName) { ... }
-    ...
-  </script>
+<script>
+  function openJobModal(roleName) {
+    const modal = document.getElementById('jobModal');
+    const select = document.getElementById('jobRoleSelect');
+    if (roleName) select.value = roleName;
+    modal.style.display = 'flex';
+  }
+
+  function closeJobModal() {
+    document.getElementById('jobModal').style.display = 'none';
+  }
+
+  document.getElementById('jobModal').addEventListener('click', function(e) {
+    if (e.target === this) closeJobModal();
+  });
+
+  document.getElementById('unifiedJobForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('jobSubmitBtn');
+    const msg = document.getElementById('jobFormMsg');
+    const jobScriptURL = 'https://script.google.com/macros/s/AKfycbzWoyRF5MT2WxqumczvEbTU6IyLfXLdAzwBJvmEdY5vicOfIwoYKF7vcxjZqLAPBPYh/exec';
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting Application...';
+
+    fetch(jobScriptURL, { method: 'POST', body: new FormData(this) })
+      .then(() => {
+        btn.textContent = '✔ Application Submitted!';
+        msg.style.color = '#059669';
+        msg.textContent = '✓ Application received! Check your email for confirmation.';
+        this.reset();
+        setTimeout(() => {
+          closeJobModal();
+          btn.disabled = false;
+          btn.textContent = 'Submit Job Application →';
+          msg.style.color = '#64748B';
+          msg.textContent = '✔ Logged & audited by TechYatch Lab™ & Twevix Pulse™';
+        }, 2200);
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Submit Job Application →';
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Submission failed. Please try again or email info@techyatchlab.com.';
+      });
+  });
+</script>
+
 
 </body>
 </html>
