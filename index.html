@@ -788,6 +788,18 @@
         msg.textContent = 'Submission failed. Please try again or WhatsApp +250 725 065 204.';
       });
   }
+  function toggleMobileMenu() {
+    const nav = document.querySelector('.nav-links');
+    if (nav) nav.classList.toggle('open');
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      const nav = document.querySelector('.nav-links');
+      if (nav) nav.classList.remove('open');
+    });
+  });
+    
 </script>
 </body>
 </html>
