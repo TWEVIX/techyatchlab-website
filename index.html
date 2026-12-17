@@ -531,14 +531,16 @@
       <span class="sec-tag">Zero-Trust HRTech Verification</span>
       <h2 style="font-size:26px; color:var(--navy); margin-bottom:8px;">Verify a Graduate's SHA-256 Credential ID</h2>
       <p style="font-size:14px; color:var(--text-muted);">
-        Employers and universities can validate any <code>TVX-</code> portfolio certificate instantaneously on the <strong>Twevix Pulse™ Ledger</strong>.
-      </p>
-      <div class="verify-box">
-        <input type="text" id="credInput" class="input" placeholder="Enter ID (e.g. TVX-2026-DEMO)" />
-        <a href="https://twevix-pulse-verify.streamlit.app/" target="_blank" rel="noopener" class="btn btn-navy" style="white-space:nowrap;">Verify ID →</a>
-      </div>
+       Employers and universities can validate any <code>TVX-</code> portfolio certificate instantaneously on the <strong>TechYatch Lab™ Credential Ledger</strong>.
+    </p>
+    <div class="verify-box">
+      <input type="text" id="credInput" class="input" placeholder="Enter ID (e.g. TVX-2026-A9F4E2C1)" />
+      <button type="button" onclick="verifyCredential()" class="btn btn-navy" style="white-space:nowrap;">Verify ID →</button>
     </div>
-  </section>
+    <div id="verifyResult" class="verify-result" style="display:none; padding:14px; border-radius:10px; font-size:14px;"></div>
+  </div>
+</section>
+
 
 
 
