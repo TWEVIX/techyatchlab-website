@@ -630,21 +630,16 @@
       document.getElementById('simProfit').textContent = '+' + (val * 800000).toLocaleString() + ' RWF';
     }
   
-    function addJobPost(e) {
+  const recruiterScriptURL = 'https://google.com';
+
+  function addJobPost(e) {
     e.preventDefault();
     const form = e.target;
     const btn = document.getElementById('recruiterSubmitBtn');
     const msg = document.getElementById('recruiterMsg');
-    const recruiterScriptURL = 'https://script.google.com/macros/s/AKfycbyPLjZB1-j8aqasHTXt1qE16E6UdPKGa35ouI872sfS6VHyyhgEzmiIGTKG_yOF1WlK/exec';
-
-    const title = document.getElementById('jobTitle').value.trim();
-    const company = document.getElementById('jobCompany').value.trim();
-    const type = document.getElementById('jobType').value;
-    const loc = document.getElementById('jobLocation').value.trim();
-    const skills = document.getElementById('jobSkills').value.trim();
 
     btn.disabled = true;
-    btn.textContent = 'Publishing Vacancy...';
+    btn.textContent = 'Submitting Vacancy...';
 
     fetch(recruiterScriptURL, {
       method: 'POST',
@@ -652,37 +647,51 @@
       body: new URLSearchParams(new FormData(form))
     })
       .then(() => {
-        const card = document.createElement('div');
-        card.className = 'job-card';
-        card.style.border = '2px solid #F59E0B';
-        card.innerHTML = `
-          <div>
-            <span class="card-tag card-tag-amber">${type} • NEW • ${loc}</span>
-            <h3 style="font-size:18px; color:var(--navy); margin:4px 0;">${title}</h3>
-            <p style="font-size:13px; color:var(--text-muted);"><strong>${company}</strong> • ${skills}</p>
-          </div>
-          <button class="btn btn-navy btn-sm" style="white-space:nowrap; flex-shrink:0;" onclick="openJobModal('${title.replace(/'/g, "\\'")}')">Apply Now →</button>
-        `;
-        document.getElementById('jobList').prepend(card);
-
-        btn.textContent = '✔ Vacancy Published!';
+        btn.textContent = '✔ Vacancy Submitted!';
         msg.style.color = '#34D399';
-        msg.textContent = '✓ Saved & sent to TechYatch Lab™ talent dispatch!';
+        msg.textContent = '✓ Received! Once verified by TechYatch Lab™, your role goes live on the board.';
         form.reset();
 
         setTimeout(() => {
           btn.disabled = false;
           btn.textContent = 'Publish Vacancy Live →';
           msg.textContent = '';
-        }, 3000);
+        }, 3500);
       })
       .catch(() => {
         btn.disabled = false;
         btn.textContent = 'Publish Vacancy Live →';
         msg.style.color = '#F87171';
-        msg.textContent = 'Error publishing. Please email info@techyatchlab.com.';
+        msg.textContent = 'Error submitting. Please email info@techyatchlab.com.';
       });
   }
+
+  // Load all "Approved" vacancies permanently from Google Sheets on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch(recruiterScriptURL)
+      .then(res => res.json())
+      .then(jobs => {
+        const jobList = document.getElementById('jobList');
+        if (!jobList || !Array.isArray(jobs)) return;
+        jobs.forEach(job => {
+          const safeTitle = String(job.roleTitle || '').replace(/'/g, "\\'");
+          const card = document.createElement('div');
+          card.className = 'job-card';
+          card.style.border = '2px solid #F59E0B';
+          card.innerHTML = `
+            <div>
+              <span class="card-tag card-tag-amber">${job.jobType} • VERIFIED • ${job.location}</span>
+              <h3 style="font-size:18px; color:var(--navy); margin:4px 0;">${job.roleTitle}</h3>
+              <p style="font-size:13px; color:var(--text-muted);"><strong>${job.company}</strong> • ${job.skills}</p>
+            </div>
+            <button class="btn btn-navy btn-sm" style="white-space:nowrap; flex-shrink:0;" onclick="openJobModal('${safeTitle}')">Apply Now →</button>
+          `;
+          jobList.prepend(card);
+        });
+      })
+      .catch(() => {});
+  });
+
 
     function verifyCredential() {
       if (document.getElementById('credInput').value.trim().length > 2) {
