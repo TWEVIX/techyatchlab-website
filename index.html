@@ -752,11 +752,46 @@
   });
 
 
-    function verifyCredential() {
-      if (document.getElementById('credInput').value.trim().length > 2) {
-        document.getElementById('verifyResult').style.display = 'block';
-      }
+  function verifyCredential() {
+    const input = document.getElementById('credInput').value.trim().toUpperCase();
+    const res = document.getElementById('verifyResult');
+    const ledgerURL = 'PASTE_YOUR_CREDENTIAL_LEDGER_URL_HERE';
+
+    if (!input) {
+      res.style.display = 'block';
+      res.style.background = '#FEF2F2';
+      res.style.color = '#991B1B';
+      res.innerHTML = '⚠️ Please enter a valid <strong>TVX-</strong> SHA-256 Credential ID.';
+      return;
     }
+
+    res.style.display = 'block';
+    res.style.background = '#F8FAFC';
+    res.style.color = '#334155';
+    res.innerHTML = '🔍 Querying TechYatch Lab™ SHA-256 Credential Ledger...';
+
+    fetch(`${ledgerURL}?id=${encodeURIComponent(input)}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.valid) {
+          res.style.background = '#ECFDF5';
+          res.style.color = '#065F46';
+          res.innerHTML = `✅ <strong>VERIFIED CREDENTIAL (${data.cert_id})</strong><br>
+            Candidate: <strong>${data.name}</strong> • Score: <strong>${data.score}</strong><br>
+            Program: ${data.program}`;
+        } else {
+          res.style.background = '#FEF2F2';
+          res.style.color = '#991B1B';
+          res.innerHTML = `❌ <strong>Credential Not Found:</strong> <code>${input}</code> does not match an active record on the TechYatch Lab™ Ledger.`;
+        }
+      })
+      .catch(() => {
+        res.style.background = '#FEF2F2';
+        res.style.color = '#991B1B';
+        res.innerHTML = '⚠️ Network error verifying credential. Please try again.';
+      });
+  }
+
    function openModal(mode) {
     document.getElementById('modalTitle').textContent = mode === 'recruiter'
       ? 'Recruiter / Employer Hiring & Partnership'
