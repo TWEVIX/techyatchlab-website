@@ -181,7 +181,19 @@
 
       .hero h1 { font-size: 32px; }
         .btn { width: 100%; justify-content: center; text-align: center; }
-      .nav-actions .btn { width: auto; padding: 6px 10px; font-size: 12px; }
+           .nav-actions {
+        gap: 6px !important;
+      }
+      .nav-actions .btn-outline {
+        display: none !important;
+      }
+      .nav-actions .btn-amber {
+        width: auto !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+      }
+
       .job-card {
         flex-direction: column !important;
         align-items: flex-start !important;
