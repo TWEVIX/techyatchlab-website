@@ -447,18 +447,22 @@
           <span style="font-size:11px; font-weight:800; color:var(--amber-hover); text-transform:uppercase; letter-spacing:0.08em;">Recruiter & Employer Portal</span>
           <h3 style="font-size:20px; margin:6px 0 10px;">Advertise a Job or Hire a Supervised Intern Squad</h3>
           <p style="font-size:13px; color:#CBD5E1; margin-bottom:14px;">Post your Data Analyst, BI, Software, or 3-Month Internship opening directly to pre-vetted, SHA-256 verified candidates.</p>
-          <form onsubmit="addJobPost(event)">
-            <input type="text" id="jobTitle" class="input input-dark" required placeholder="Role Title (e.g. Junior SQL Analyst)" />
-            <input type="text" id="jobCompany" class="input input-dark" required placeholder="Company / Organization Name" />
-            <select id="jobType" class="input input-dark">
-              <option value="Full-Time">Full-Time</option>
-              <option value="3-Month Internship">Internship / Attachment (3+ Mo)</option>
-              <option value="Contract / Remote">Contract / Remote</option>
-            </select>
-            <input type="text" id="jobLocation" class="input input-dark" required placeholder="Location (e.g. Rwanda / UK / Remote)" />
-            <input type="text" id="jobSkills" class="input input-dark" required placeholder="Key Skills (e.g. Python, SQL, Power BI)" />
-            <button type="submit" class="btn btn-amber" style="width:100%;">Publish Vacancy Live →</button>
-          </form>
+                 <form onsubmit="addJobPost(event)">
+          <input type="text" id="jobTitle" name="roleTitle" class="input input-dark" required placeholder="Role Title (e.g. Junior SQL Analyst)" />
+          <input type="text" id="jobCompany" name="company" class="input input-dark" required placeholder="Company / Organization Name" />
+          <select id="jobType" name="jobType" class="input input-dark">
+            <option value="Full-Time">Full-Time</option>
+            <option value="3-Month Internship">Internship / Attachment (3+ Mo)</option>
+            <option value="Managed Micro-Squad">Managed Micro-Squad (Project)</option>
+            <option value="Contract / Remote">Contract / Remote</option>
+          </select>
+          <input type="text" id="jobLocation" name="location" class="input input-dark" required placeholder="Location (e.g. Rwanda / UK / Remote)" />
+          <input type="text" id="jobSkills" name="skills" class="input input-dark" required placeholder="Key Skills (e.g. Python, SQL, Power BI)" />
+          <input type="text" id="jobContact" name="contact" class="input input-dark" required placeholder="Employer Email or WhatsApp (+250...)" />
+          <button type="submit" id="recruiterSubmitBtn" class="btn btn-amber" style="width:100%;">Publish Vacancy Live →</button>
+          <p id="recruiterMsg" style="font-size:12px; color:#94A3B8; text-align:center; margin-top:6px;"></p>
+        </form>
+
         </div>
       </div>
     </div>
@@ -634,26 +638,59 @@
     }
   
     function addJobPost(e) {
-      e.preventDefault();
-      const title = document.getElementById('jobTitle').value;
-      const company = document.getElementById('jobCompany').value;
-      const type = document.getElementById('jobType').value;
-      const loc = document.getElementById('jobLocation').value;
-      const skills = document.getElementById('jobSkills').value;
-      const card = document.createElement('div');
-      card.className = 'job-card';
-      card.style.border = '2px solid #F59E0B';
-      card.innerHTML = `
-        <div>
-          <span class="card-tag card-tag-amber">${type} • NEW • ${loc}</span>
-          <h3 style="font-size:18px; color:var(--navy); margin:4px 0;">${title}</h3>
-          <p style="font-size:13px; color:var(--text-muted);"><strong>${company}</strong> • ${skills}</p>
-        </div>
-        <button class="btn btn-navy btn-sm" onclick="openJobModal('${title}')">Apply Now →</button>
-      `;
-      document.getElementById('jobList').prepend(card);
-      e.target.reset();
-    }
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('recruiterSubmitBtn');
+    const msg = document.getElementById('recruiterMsg');
+    const recruiterScriptURL = 'PASTE_YOUR_EMPLOYER_VACANCIES_APPS_SCRIPT_URL';
+
+    const title = document.getElementById('jobTitle').value.trim();
+    const company = document.getElementById('jobCompany').value.trim();
+    const type = document.getElementById('jobType').value;
+    const loc = document.getElementById('jobLocation').value.trim();
+    const skills = document.getElementById('jobSkills').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Publishing Vacancy...';
+
+    fetch(recruiterScriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(form))
+    })
+      .then(() => {
+        const card = document.createElement('div');
+        card.className = 'job-card';
+        card.style.border = '2px solid #F59E0B';
+        card.innerHTML = `
+          <div>
+            <span class="card-tag card-tag-amber">${type} • NEW • ${loc}</span>
+            <h3 style="font-size:18px; color:var(--navy); margin:4px 0;">${title}</h3>
+            <p style="font-size:13px; color:var(--text-muted);"><strong>${company}</strong> • ${skills}</p>
+          </div>
+          <button class="btn btn-navy btn-sm" style="white-space:nowrap; flex-shrink:0;" onclick="openJobModal('${title.replace(/'/g, "\\'")}')">Apply Now →</button>
+        `;
+        document.getElementById('jobList').prepend(card);
+
+        btn.textContent = '✔ Vacancy Published!';
+        msg.style.color = '#34D399';
+        msg.textContent = '✓ Saved & sent to TechYatch Lab™ talent dispatch!';
+        form.reset();
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'Publish Vacancy Live →';
+          msg.textContent = '';
+        }, 3000);
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Publish Vacancy Live →';
+        msg.style.color = '#F87171';
+        msg.textContent = 'Error publishing. Please email info@techyatchlab.com.';
+      });
+  }
+
     function verifyCredential() {
       if (document.getElementById('credInput').value.trim().length > 2) {
         document.getElementById('verifyResult').style.display = 'block';
