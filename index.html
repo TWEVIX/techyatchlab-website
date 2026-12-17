@@ -301,7 +301,7 @@ html, body {
           <span class="brand-sub">by TWEVIX Z LTD • Rwanda</span>
         </div>
       </a>
-         <nav class="nav-links">
+        <nav class="nav-links">
       <a href="#programs" onclick="document.querySelector('.nav-links').classList.remove('open'); document.querySelector('.mobile-menu-btn').innerHTML='&#9776;';">Training &amp; 3-Mo Internships</a>
       <a href="#books" onclick="document.querySelector('.nav-links').classList.remove('open'); document.querySelector('.mobile-menu-btn').innerHTML='&#9776;';">Book Series</a>
       <a href="#jobs" onclick="document.querySelector('.nav-links').classList.remove('open'); document.querySelector('.mobile-menu-btn').innerHTML='&#9776;';">Job Board &amp; Recruiters</a>
@@ -310,11 +310,12 @@ html, body {
     </nav>
 
 
+
     
            <div class="nav-actions">
         <a href="#jobs" class="btn btn-outline btn-sm">Post a Job</a>
         <a href="#toolkit" class="btn btn-amber btn-sm">🎁 Free Data Detective Kit</a>
-        <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()" style="display:none;">☰</button>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu" onclick="const nav=document.querySelector('.nav-links'); nav.classList.toggle('open'); this.innerHTML=nav.classList.contains('open')?'&#10005;':'&#9776;';">&#9776;</button>
       </div>
     
 
