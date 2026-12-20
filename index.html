@@ -662,6 +662,8 @@ html, body {
         <option value="Recruiter / Employer Job Posting & Talent Inquiry">Recruiter / Employer Job Posting &amp; Talent Inquiry</option>
       </select>
       <textarea name="background" rows="3" class="input" required placeholder="Tell us your background (University/Course, Career Goal, or Role Details)"></textarea>
+      <input type="text" id="refCodeInput" name="referred_by" class="input" placeholder="Referred By (Optional — e.g., TVX-INT-01)">
+
       <button type="submit" id="trainingSubmitBtn" class="btn btn-amber" style="width:100%;">Submit Application →</button>
       <p id="trainingFormMsg" style="font-size:12px; color:#64748B; text-align:center; margin-top:6px;"></p>
     </form>
@@ -711,6 +713,22 @@ html, body {
 </div>
 
 <script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const incomingRef = urlParams.get('ref');
+  if (incomingRef) {
+    sessionStorage.setItem('tvx_ref', incomingRef);
+  }
+
+  function applySavedRef() {
+    const savedRef = sessionStorage.getItem('tvx_ref');
+    if (!savedRef) return;
+    document.querySelectorAll('input[name="referred_by"]').forEach(el => {
+      el.value = savedRef;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', applySavedRef);
+
   function openJobModal(roleName) {
     const modal = document.getElementById('jobModal');
     const select = document.getElementById('jobRoleSelect');
